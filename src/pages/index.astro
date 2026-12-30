@@ -1,0 +1,290 @@
+---
+import '../styles/site.css';
+
+const programs = [
+  { id: 'strength', cat: 'Strength', name: 'Barbell Strength', img: 'deadlift', len: '60 min', lvl: 'All levels', txt: 'Squat, bench and deadlift in small groups, with a coach checking every set.' },
+  { id: 'hiit', cat: 'Conditioning', name: 'Ropes & HIIT', img: 'beard', len: '45 min', lvl: 'Intermediate', txt: 'Battle ropes, sled pushes and bike intervals. Short, hard and done by lunch.' },
+  { id: 'build', cat: 'Strength', name: 'Hypertrophy Block', img: 'cable', len: '60 min', lvl: 'Intermediate', txt: 'An eight-week muscle-building plan with cables, machines and tracked loads.' },
+  { id: 'speed', cat: 'Conditioning', name: 'Speed & Agility', img: 'press', len: '45 min', lvl: 'All levels', txt: 'Sprint lane drills, cones and plyometrics for footballers and runners.' },
+  { id: 'start', cat: 'Beginners', name: 'First Steps', img: 'window', len: '50 min', lvl: 'Beginner', txt: 'Learn the machines, free weights and safe form in four guided sessions.' },
+  { id: 'pt', cat: 'Beginners', name: '1:1 Coaching', img: 'duo', len: '60 min', lvl: 'Any', txt: 'A plan written for you, weekly check-ins and a coach on every session.' },
+];
+const cats = ['All', 'Strength', 'Conditioning', 'Beginners'];
+
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const timetable: Record<string, [string, string, string][]> = {
+  Mon: [['06:30', 'Barbell Strength', 'Sam'], ['12:15', 'Ropes & HIIT', 'Leo'], ['18:00', 'Hypertrophy Block', 'Dan'], ['19:15', 'First Steps', 'Ryan']],
+  Tue: [['06:30', 'Speed & Agility', 'Leo'], ['12:15', 'Barbell Strength', 'Sam'], ['18:30', 'Ropes & HIIT', 'Ryan']],
+  Wed: [['06:30', 'Ropes & HIIT', 'Dan'], ['12:15', 'Hypertrophy Block', 'Dan'], ['18:00', 'Barbell Strength', 'Sam'], ['19:15', 'First Steps', 'Ryan']],
+  Thu: [['06:30', 'Barbell Strength', 'Sam'], ['18:00', 'Speed & Agility', 'Leo'], ['19:15', 'Ropes & HIIT', 'Ryan']],
+  Fri: [['06:30', 'Hypertrophy Block', 'Dan'], ['12:15', 'Ropes & HIIT', 'Leo'], ['17:30', 'Barbell Strength', 'Sam']],
+  Sat: [['09:00', 'First Steps', 'Ryan'], ['10:30', 'Speed & Agility', 'Leo'], ['12:00', 'Barbell Strength', 'Sam']],
+  Sun: [['10:00', 'Ropes & HIIT', 'Dan'], ['11:30', 'First Steps', 'Ryan']],
+};
+
+const plans = [
+  { name: 'Off-peak', m: 22, feats: ['Gym floor 10:00–16:00 and after 20:00', 'Locker and shower access', 'Free induction'] },
+  { name: 'Standard', m: 34, pop: true, feats: ['Gym floor 24/7', 'Unlimited classes', 'Free induction', 'Body-composition scan each month'] },
+  { name: 'Coached', m: 89, feats: ['Everything in Standard', 'Four 1:1 sessions a month', 'Written training and food plan'] },
+];
+
+const coaches = [
+  { img: 'coach1', name: 'Sam Turner', role: 'Head coach · strength' },
+  { img: 'coach2', name: 'Leo Mensah', role: 'Speed & conditioning' },
+  { img: 'coach3', name: 'Dan Whitfield', role: 'Hypertrophy & nutrition' },
+  { img: 'coach4', name: 'Ryan Clarke', role: 'Beginners & mobility' },
+];
+
+const faqs = [
+  ['Is there a joining fee?', 'No. You pay the first month and that is it. Cancel with 30 days’ notice in the app or at the desk.'],
+  ['Can I try it before I join?', 'Yes. Book a free day pass below; a coach shows you round and you can join any class that day.'],
+  ['I have never lifted. Where do I start?', 'Book First Steps. Four sessions cover the machines, the free weights and how to build a simple plan.'],
+  ['Is there parking?', 'Yes, a free car park behind the building and bike racks by the door.'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gymzone – 24/7 gym and coached classes in Foleshill, Coventry</title>
+  <meta name="description" content="24/7 strength gym in Foleshill, Coventry. Barbell, HIIT and beginner classes, 1:1 coaching and no joining fee. Book a free day pass." />
+  <meta name="theme-color" content="#0b0d0c" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:title" content="Gymzone – 24/7 gym in Coventry" />
+  <meta property="og:image" content="/img/hero.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/img/hero.webp" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a href="#top" class="logo"><span class="mark">G</span>GYMZONE</a>
+    <nav id="menu" aria-label="Main">
+      <a href="#programs">Programs</a><a href="#timetable">Timetable</a><a href="#plans">Membership</a><a href="#coaches">Coaches</a><a href="#bmi">BMI</a>
+    </nav>
+    <a href="#pass" class="btn sm hide-m">Free day pass</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <img src="/img/hero.webp" alt="Athlete training on the cable machine at Gymzone" fetchpriority="high" />
+      <div class="wrap hero-in">
+        <p class="kick">24/7 gym · Foleshill, Coventry</p>
+        <h1>Strength gym and coached classes in Coventry</h1>
+        <p class="lead">Open every hour of every day, with 28 classes a week and coaches on the floor. No joining fee, from £22 a month.</p>
+        <div class="row"><a class="btn" href="#pass">Book a free day pass</a><a class="btn ghost" href="#plans">See membership</a></div>
+      </div>
+      <div class="wrap stats">
+        <div><b>15+</b><span>years open</span></div>
+        <div><b>12K+</b><span>members trained</span></div>
+        <div><b>28</b><span>classes a week</span></div>
+        <div><b>24/7</b><span>gym floor access</span></div>
+      </div>
+    </section>
+
+    <section class="programs" id="programs">
+      <div class="wrap">
+        <div class="head"><h2>Training programs</h2>
+          <div class="chips" role="group" aria-label="Filter programs">
+            {cats.map((c, i) => <button data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+          </div>
+        </div>
+        <div class="pgrid">
+          {programs.map(p => (
+            <article class="pcard" data-cat={p.cat}>
+              <div class="pimg"><img src={`/img/${p.img}.webp`} alt={p.name} loading="lazy" /></div>
+              <div class="pbody">
+                <span class="tag">{p.cat}</span>
+                <h3>{p.name}</h3>
+                <p>{p.txt}</p>
+                <ul><li>{p.len}</li><li>{p.lvl}</li></ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <img src="/img/ropes.webp" alt="Member training with battle ropes" loading="lazy" />
+      <div class="wrap"><p class="big">No mirrors full of selfies. <em>Just the work.</em></p></div>
+    </section>
+
+    <section class="tt" id="timetable">
+      <div class="wrap tt-grid">
+        <div>
+          <h2>Class timetable</h2>
+          <p class="mut">Classes are free on Standard and Coached plans. Tap a class to save it to your week.</p>
+          <div class="days" role="tablist" aria-label="Day">
+            {days.map((d, i) => <button role="tab" data-day={d} aria-selected={i === 0 ? 'true' : 'false'}>{d}</button>)}
+          </div>
+          {days.map((d, i) => (
+            <ul class="slots" data-day={d} hidden={i !== 0}>
+              {timetable[d].map(([t, n, c]) => (
+                <li><time>{t}</time><span><b>{n}</b><small>with {c}</small></span><button class="save" data-key={`${d} ${t} ${n}`} aria-pressed="false">Save</button></li>
+              ))}
+            </ul>
+          ))}
+          <p class="mywk">Saved this week: <b id="savedCount">0</b> classes</p>
+        </div>
+        <img class="tt-img" src="/img/sprint.webp" alt="Sprint drill on the turf lane" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="plans" id="plans">
+      <div class="wrap">
+        <div class="head"><h2>Membership</h2>
+          <label class="tog"><span>Monthly</span><input type="checkbox" id="annual" /><i></i><span>Yearly <em>2 months free</em></span></label>
+        </div>
+        <div class="plan-grid">
+          {plans.map(p => (
+            <article class:list={['plan', { pop: p.pop }]}>
+              {p.pop && <span class="badge">Most picked</span>}
+              <h3>{p.name}</h3>
+              <p class="price"><b data-m={p.m}>£{p.m}</b><small data-per>/month</small></p>
+              <ul>{p.feats.map(f => <li>{f}</li>)}</ul>
+              <a class:list={['btn', 'full', { ghost: !p.pop }]} href="#pass" data-plan={p.name}>Choose {p.name}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="coaches" id="coaches">
+      <div class="wrap">
+        <h2>Meet the coaches</h2>
+        <div class="cgrid">
+          {coaches.map(c => (
+            <article class="coach"><img src={`/img/${c.img}.webp`} alt={`Coach ${c.name}`} loading="lazy" /><h3>{c.name}</h3><p>{c.role}</p></article>
+          ))}
+        </div>
+        <div class="gal">
+          <img src="/img/interior1.webp" alt="Dumbbell rack by the windows" loading="lazy" />
+          <img src="/img/interior2.webp" alt="Free-weights area at sunrise" loading="lazy" />
+          <img src="/img/tattoo.webp" alt="Member with dumbbells on the turf" loading="lazy" />
+          <img src="/img/curl.webp" alt="Member doing a dumbbell curl" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="bmi" id="bmi">
+      <div class="wrap bmi-grid">
+        <div>
+          <h2>BMI calculator</h2>
+          <p class="mut">A rough first check. Our monthly body-composition scan measures muscle and fat, which BMI cannot.</p>
+          <form id="bmiForm" class="bmi-f">
+            <label>Height (cm)<input type="number" id="h" min="120" max="230" value="178" required /></label>
+            <label>Weight (kg)<input type="number" id="w" min="35" max="250" value="80" required /></label>
+            <button class="btn" type="submit">Calculate</button>
+          </form>
+          <div class="out" aria-live="polite"><b id="bmiVal">25.2</b><span id="bmiCat">Overweight range</span>
+            <div class="scale"><i id="pin" style="left:52%"></i></div>
+            <div class="scale-l"><span>18.5</span><span>25</span><span>30</span></div>
+          </div>
+        </div>
+        <img src="/img/kettle.webp" alt="" class="kb" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="pass" id="pass">
+      <div class="wrap pass-grid">
+        <div>
+          <h2>Book a free day pass</h2>
+          <p class="mut">Pick a day, come in and a coach will show you round. No card needed.</p>
+          <form id="passForm" novalidate>
+            <label>Name<input name="name" autocomplete="name" required /></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+            <label>Day<input name="date" type="date" required /></label>
+            <label>Interested in<select name="plan"><option>Standard</option><option>Off-peak</option><option>Coached</option><option>Not sure yet</option></select></label>
+            <p class="err" id="err" role="alert"></p>
+            <button class="btn full" type="submit">Book my pass</button>
+          </form>
+          <div class="ok" id="ok" hidden></div>
+        </div>
+        <div class="faq">
+          <h3>Questions</h3>
+          {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+          <div class="visit"><b>Visit</b><p>Foleshill Road, Foleshill, Coventry<br />Staffed 06:00–22:00 · members 24/7<br /><a href="mailto:hello@gymzone.example">hello@gymzone.example</a></p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a href="#top" class="logo"><span class="mark">G</span>GYMZONE</a>
+      <p>© 2026 Gymzone. Demo site built by Soheil Sohrabi.</p>
+      <p class="cred">Design and photos: “Gymzone – Gym &amp; Fitness Website Template” by Gr8r Studio, <a href="https://www.figma.com/community/file/1691371238567734754" rel="noopener">Figma Community</a>, CC BY 4.0.</p>
+    </div>
+  </footer>
+
+  <script>
+    const $ = (s: string, r: ParentNode = document) => r.querySelector(s) as HTMLElement;
+    const $$ = (s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as HTMLElement[];
+
+    const burger = $('.burger'), menu = $('#menu');
+    burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
+    $$('#menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
+
+    $$('.chips button').forEach(b => b.addEventListener('click', () => {
+      $$('.chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const c = b.dataset.cat;
+      $$('.pcard').forEach(p => { p.hidden = c !== 'All' && p.dataset.cat !== c; });
+    }));
+
+    $$('.days button').forEach(b => b.addEventListener('click', () => {
+      $$('.days button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      $$('.slots').forEach(u => { u.hidden = u.dataset.day !== b.dataset.day; });
+    }));
+    const KEY = 'gymzone-saved';
+    let saved: string[] = JSON.parse(localStorage.getItem(KEY) || '[]');
+    const paint = () => {
+      $$('.save').forEach(s => { const on = saved.includes(s.dataset.key!); s.setAttribute('aria-pressed', String(on)); s.textContent = on ? 'Saved' : 'Save'; });
+      $('#savedCount').textContent = String(saved.length);
+    };
+    $$('.save').forEach(s => s.addEventListener('click', () => {
+      const k = s.dataset.key!; saved = saved.includes(k) ? saved.filter(x => x !== k) : [...saved, k];
+      localStorage.setItem(KEY, JSON.stringify(saved)); paint();
+    }));
+    paint();
+
+    const annual = $('#annual') as HTMLInputElement;
+    annual.addEventListener('change', () => {
+      $$('[data-m]').forEach(b => { const m = +b.dataset.m!; b.textContent = '£' + (annual.checked ? m * 10 : m); });
+      $$('[data-per]').forEach(s => s.textContent = annual.checked ? '/year' : '/month');
+    });
+    $$('[data-plan]').forEach(a => a.addEventListener('click', () => {
+      const sel = $('#passForm select') as HTMLSelectElement; sel.value = a.dataset.plan!;
+    }));
+
+    const calc = () => {
+      const h = +( $('#h') as HTMLInputElement).value / 100, w = +($('#w') as HTMLInputElement).value;
+      if (!h || !w) return;
+      const v = w / (h * h);
+      const cat = v < 18.5 ? 'Underweight range' : v < 25 ? 'Healthy range' : v < 30 ? 'Overweight range' : 'Obese range';
+      $('#bmiVal').textContent = v.toFixed(1); $('#bmiCat').textContent = cat;
+      $('#pin').style.left = Math.min(100, Math.max(0, (v - 15) / 25 * 100)) + '%';
+    };
+    $('#bmiForm').addEventListener('submit', e => { e.preventDefault(); calc(); });
+    calc();
+
+    const f = $('#passForm') as HTMLFormElement, date = f.elements.namedItem('date') as HTMLInputElement;
+    date.min = new Date().toISOString().slice(0, 10);
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f)) as Record<string, string>;
+      const err = !d.name.trim() ? 'Please add your name.' : !/^\S+@\S+\.\S+$/.test(d.email) ? 'Please add a valid email.' : !d.date ? 'Please pick a day.' : d.date < date.min ? 'Pick today or a later day.' : '';
+      $('#err').textContent = err; if (err) return;
+      const list = JSON.parse(localStorage.getItem('gymzone-passes') || '[]'); list.push(d); localStorage.setItem('gymzone-passes', JSON.stringify(list));
+      f.hidden = true; const ok = $('#ok'); ok.hidden = false;
+      ok.innerHTML = `<b>You're booked, ${d.name.split(' ')[0].replace(/[<>&]/g, '')}.</b><br>Free day pass for ${new Date(d.date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. Show this screen at the desk.`;
+    });
+  </script>
+</body>
+</html>
